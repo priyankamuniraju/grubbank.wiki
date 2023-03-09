@@ -12,7 +12,7 @@ ingredientList | List of Ingredient | the list of ingredients needed for the rec
 preparationTime | Duration | the preparation time of the recipe in seconds(greater than 0)
 totalTime|Duration| the total cooking time of the recipe in seconds(greater than 0)
 nutritionalValue |NutritionalValue|the object that has nutritionalValue properties like id, calories, fat, carbs and proteins
-recipeType |recipeType|enum|the type of the recipe like VEGAN, VEGETARIAN et
+recipeType |recipeType|enum|the type of the recipe like VEGAN, VEGETARIAN etc
 
 ### Ingredient Entity Model
 
@@ -46,7 +46,20 @@ Field | Type | Description
 value| Number| the value part of the nutrients like - fat, carbs and protein
 unit | enum| the enum which specifies the unit part of the nutrients like - fat, carbs and protein
 
+### API URL List 
+If grubbank application is run locally with default port 8080
+API | localhost URL | example
+---|---|---|
+Add Recipe API | http://localhost:8080/grubbank/addRecipe| http://localhost:8080/grubbank/addRecipe
+Get All Recipes API| http://localhost:8080/grubbank/getRecipeList|http://localhost:8080/grubbank/getRecipeList
+Get Recipe by recipeName| http://localhost:8080/grubbank/getRecipeByName/{recipeName}|http://localhost:8080/grubbank/getRecipeByName/kheer
+Update Recipe by recipeId|http://localhost:8080/grubbank/updateRecipeById/{recipeId}|http://localhost:8080/grubbank/updateRecipeById/9
+Delete Recipe by recipeId|http://localhost:8080/grubbank/deleteRecipeById/{recipeId}|http://localhost:8080/grubbank/deleteRecipeById/8
+Fetch recipe/s based on fields : numberOfServings, recipeType, ingredientExcludeList, instructionContains|http://localhost:8080/grubbank/search|http://localhost:8080/grubbank/search
 
+Find more details about the API request and response body below :
+
+API URL 
 ### Add recipe
 Add a recipe based on the request body parameters
 
@@ -610,6 +623,15 @@ recipeTypeList|enum|the recipeType/s like VEGAN, VEGETARIAN etc to be included i
     ]
 }
 ```
+### Notes
+Status code| Description
+---|---|
+200|The recipe/s successfully fetched from the grubbank db. If no recipes available in the db or no recipe/s for the specified request body then returns and empty list as response.
+400|When the noOfServings is 0 or negative 
+400|When 'recipeType' field contains anything other than defined types - VEGAN, NON_VEGETARIAN, VEGETARIAN, SEA_FOOD
+404|Incorrect URL
+500|Internal Server error
+500|Temporarily unable to connect to DB
 
 
 
